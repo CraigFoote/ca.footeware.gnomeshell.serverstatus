@@ -33,7 +33,13 @@
                 header maps each with 'name' and 'value' keys. This version adds the 'headers' key,
                 replaces the 'isGet' boolean with a 'verb' string, and changes coerced strings to
                 their variant type (string to boolean, etc).
-                </description>
+            </description>
+        </key>
+        <key type="b" name="notifying">
+            <default>true</default>
+            <summary>Mutes the extension's notification use.</summary>
+            <description>Whether or not the extension notifies the user when a server with
+                'notifies=true' goes down.</description>
         </key>
     </schema>
 </schemalist>

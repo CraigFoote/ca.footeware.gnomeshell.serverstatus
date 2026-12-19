@@ -43,9 +43,10 @@ export class ConnectivityListener {
                 // get notified when the network connectivity changes
                 this.signalId = proxy.connectSignal('StateChanged', (_, __, newState) => {
                     // call one of the callbacks based on new state
+                    // Ignore all but these two:
                     if (newState[0] === NM.State.CONNECTED_GLOBAL)
                         onConnect();
-                    else
+                    else if (newState[0] === NM.State.DISCONNECTED)
                         onDisconnect(); // network/internet is unavailable
                 });
             }

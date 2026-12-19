@@ -14,8 +14,8 @@ export const Indicator = GObject.registerClass(
         GTypeName: 'ServerStatusIndicator',
     },
     class Indicator extends PanelMenu.Button {
-        _init(extensionName, iconProvider) {
-            super._init(0.0, extensionName);
+        constructor(extensionName, iconProvider) {
+            super(0.0, extensionName);
 
             this.iconProvider = iconProvider;
 

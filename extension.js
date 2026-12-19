@@ -77,8 +77,9 @@ export default class ServerStatusIndicatorExtension extends Extension {
         buttonBox.add_child(prefsBin);
 
         // Toggle Notifications button
+        const notifying = this.rawSettings.get_boolean('notifying');
         this.notifsIcon = new St.Icon({
-            gicon: this.iconProvider.getNotificationsIcon(true),
+            gicon: this.iconProvider.getNotificationsIcon(notifying),
             style_class: 'panel-button',
         });
         this.notifsButton = new St.Button({
@@ -93,10 +94,13 @@ export default class ServerStatusIndicatorExtension extends Extension {
         });
         this.notifsButtonId = this.notifsButton.connect('clicked', () => {
             // swap icons
-            if (this.notifsIcon.gicon === this.iconProvider.getNotificationsIcon(true))
+            if (this.notifsIcon.gicon === this.iconProvider.getNotificationsIcon(true)) {
                 this.notifsIcon.gicon = this.iconProvider.getNotificationsIcon(false); // false for disabled icon
-            else
+                this.rawSettings.set_boolean('notifying', false);
+            } else {
                 this.notifsIcon.gicon = this.iconProvider.getNotificationsIcon(true);
+                this.rawSettings.set_boolean('notifying', true);
+            }
         });
         // aligning container
         const notifsBin = new St.Bin({
@@ -108,7 +112,11 @@ export default class ServerStatusIndicatorExtension extends Extension {
         buttonBox.add_child(notifsBin);
 
         // listen for changes to server settings in gsettings and update display
-        this.extensionListenerId = this.rawSettings.connect('changed', () => {
+        this.extensionListenerId = this.rawSettings.connect('changed', (__, key) => {
+            // we're only interested in 'server-settings' or 'server-settings-2',
+            // 'notifying' is handled elsewhere.
+            if (key === 'notifying')
+                return;
             this.onPrefChanged();
         });
 

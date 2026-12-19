@@ -259,7 +259,7 @@ export class HttpOperation {
                 } else {
                     const errorNames = this.#getErrorNames(certificateErrors);
                     const subject = message.get_tls_peer_certificate()?.get_subject_name();
-                    reason = `This server is down.The certificate for ${subject} was presented with errors: ${errorNames} `;
+                    reason = `This server is down. The certificate for ${subject} was presented with errors: ${errorNames} `;
                     newIcon = this.panel.iconProvider.getIcon(Status.Down);
                 }
             } else {

@@ -14,7 +14,7 @@ export class IconProvider {
      * @param {string} assetPath path to image resources
      */
     constructor(assetPath) {
-        this.serverIcon = Gio.icon_new_for_string(
+        this.serverInitIcon = Gio.icon_new_for_string(
             `${assetPath}/server-init.svg`
         );
         this.serverUpIcon = Gio.icon_new_for_string(
@@ -56,7 +56,7 @@ export class IconProvider {
             icon = this.serverBadIcon;
             break;
         default:
-            icon = this.serverIcon;
+            icon = this.serverInitIcon;
         }
         return icon;
     }
@@ -107,7 +107,7 @@ export class IconProvider {
      * Sets all status-related gicons to null for garbage collection.
      */
     destroy() {
-        this.serverIcon = null;
+        this.serverInitIcon = null;
         this.serverUpIcon = null;
         this.serverDownIcon = null;
         this.serverBadIcon = null;

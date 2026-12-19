@@ -19,7 +19,8 @@ let notificationSource;
 /**
  * A series of these panels are shown when the indicator icon is clicked.
  * Each shows a server status and name, and, when it's an HTTP or HTTPS url,
- * opens a browser to it when clicked. If it's a PING, no action occurs on click.
+ * opens a browser to it when clicked. If it's a PING, on click a terminal
+ * is opened and the ping command is invoked in it.
  */
 export const ServerStatusPanel = GObject.registerClass(
     {
